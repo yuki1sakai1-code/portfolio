@@ -1818,6 +1818,72 @@
       position: relative;
     }
 
+    .who-cards {
+      position: absolute;
+      right: max(4%, calc(50% - 540px));
+      top: 14px;
+      width: 330px;
+      height: 250px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .who-card {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 128px;
+      aspect-ratio: 63 / 88;
+      margin-left: -64px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(20, 23, 28, 0.13);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.75), rgba(20, 23, 28, 0.045));
+      transform-origin: 50% 120%;
+    }
+
+    .who-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(20, 23, 28, 0.1);
+      border-radius: 5px;
+    }
+
+    .who-card::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      top: 22px;
+      height: 46%;
+      border: 1px solid rgba(20, 23, 28, 0.1);
+      background: rgba(20, 23, 28, 0.035);
+    }
+
+    .who-card.c1 {
+      transform: rotate(-24deg);
+    }
+
+    .who-card.c2 {
+      transform: rotate(-8deg);
+      border-color: rgba(217, 20, 4, 0.22);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(255, 0, 0, 0.07));
+    }
+
+    .who-card.c3 {
+      transform: rotate(8deg);
+    }
+
+    .who-card.c4 {
+      transform: rotate(24deg);
+    }
+
+    .who-head,
+    .who-rows {
+      position: relative;
+      z-index: 1;
+    }
+
     .who-head {
       max-width: var(--maxw);
       margin: 0 auto 32px;
@@ -1940,6 +2006,14 @@
     }
 
     @media (max-width: 600px) {
+      .who-cards {
+        right: -60px;
+        top: 6px;
+        transform: scale(0.62);
+        transform-origin: 100% 0;
+        opacity: 0.8;
+      }
+
       .who {
         padding: 44px 0 48px;
       }
@@ -2534,6 +2608,7 @@
 
     <!-- WHO -->
     <section class="who" aria-labelledby="who-title">
+      <div class="who-cards" aria-hidden="true"><span class="who-card c1"></span><span class="who-card c2"></span><span class="who-card c3"></span><span class="who-card c4"></span></div>
       <div class="who-head">
         <span class="who-kicker">// WHO IS THIS PERSON</span>
         <h2 class="who-title" id="who-title">Who is Yuki Sakai<span class="q">?</span><br><span class="who-title-sub">What hand (career) does this creator play<span class="q">?</span></span></h2>
