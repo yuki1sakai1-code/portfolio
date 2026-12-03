@@ -1989,9 +1989,10 @@
       }
 
       .who-card {
-        left: 70%;
-        height: 105%;
-        opacity: 0.8;
+        left: 76%;
+        top: 58%;
+        height: 72%;
+        transform: translate(-50%, -50%) rotate(-18deg);
       }
 
       .who {
@@ -2582,6 +2583,12 @@
     html[lang="ja"] .highlight-metric {
       letter-spacing: 0;
       line-height: 1.25;
+    }
+
+    @media (max-width: 600px) {
+      html[lang="ja"] .highlight-metric {
+        font-size: clamp(22px, 6.4vw, 42.5px);
+      }
     }
 
     html[lang="ja"] .highlight-tag,
