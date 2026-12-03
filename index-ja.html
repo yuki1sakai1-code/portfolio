@@ -1819,64 +1819,18 @@
       position: relative;
     }
 
-    .who-cards {
-      position: absolute;
-      right: max(4%, calc(50% - 540px));
-      top: 14px;
-      width: 330px;
-      height: 250px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
     .who-card {
       position: absolute;
-      left: 50%;
-      bottom: 0;
-      width: 128px;
+      left: 55%;
+      top: 50%;
+      height: 125%;
       aspect-ratio: 63 / 88;
-      margin-left: -64px;
+      transform: translate(-50%, -50%) rotate(-24deg);
+      border: 1.5px solid rgba(20, 23, 28, 0.2);
       border-radius: 10px;
-      border: 1.5px solid rgba(20, 23, 28, 0.13);
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.75), rgba(20, 23, 28, 0.045));
-      transform-origin: 50% 120%;
-    }
-
-    .who-card::before {
-      content: "";
-      position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(20, 23, 28, 0.1);
-      border-radius: 5px;
-    }
-
-    .who-card::after {
-      content: "";
-      position: absolute;
-      left: 9px;
-      right: 9px;
-      top: 22px;
-      height: 46%;
-      border: 1px solid rgba(20, 23, 28, 0.1);
-      background: rgba(20, 23, 28, 0.035);
-    }
-
-    .who-card.c1 {
-      transform: rotate(-24deg);
-    }
-
-    .who-card.c2 {
-      transform: rotate(-8deg);
-      border-color: rgba(217, 20, 4, 0.22);
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(255, 0, 0, 0.07));
-    }
-
-    .who-card.c3 {
-      transform: rotate(8deg);
-    }
-
-    .who-card.c4 {
-      transform: rotate(24deg);
+      background: linear-gradient(160deg, rgba(20, 23, 28, 0.06), rgba(20, 23, 28, 0.015));
+      pointer-events: none;
+      z-index: 0;
     }
 
     .who-head,
@@ -1903,7 +1857,7 @@
     .who-title {
       font-family: var(--display);
       font-weight: 800;
-      font-size: clamp(26px, 3.8vw, 44px);
+      font-size: clamp(24px, 3.2vw, 38px);
       line-height: 1.2;
       margin: 0;
     }
@@ -1915,8 +1869,8 @@
     .who-title-sub {
       display: inline-block;
       font-weight: 400;
-      font-size: 0.78em;
-      margin-top: 0.15em;
+      font-size: 0.72em;
+      margin-left: 0.5em;
     }
 
     .who-sub {
@@ -2007,11 +1961,15 @@
     }
 
     @media (max-width: 600px) {
-      .who-cards {
-        right: -60px;
-        top: 6px;
-        transform: scale(0.62);
-        transform-origin: 100% 0;
+      .who-title-sub {
+        display: block;
+        margin-left: 0;
+        margin-top: 0.15em;
+      }
+
+      .who-card {
+        left: 70%;
+        height: 105%;
         opacity: 0.8;
       }
 
@@ -2743,10 +2701,10 @@
 
     <!-- WHO -->
     <section class="who" aria-labelledby="who-title">
-      <div class="who-cards" aria-hidden="true"><span class="who-card c1"></span><span class="who-card c2"></span><span class="who-card c3"></span><span class="who-card c4"></span></div>
+      <div class="who-card" aria-hidden="true"></div>
       <div class="who-head">
         <span class="who-kicker">// WHO IS THIS PERSON</span>
-        <h2 class="who-title" id="who-title">Yuki Sakaiとは何者<span class="q">？</span><br><span class="who-title-sub">どんな手札（キャリア）で戦うクリエイター<span class="q">？</span></span></h2>
+        <h2 class="who-title" id="who-title">Yuki Sakaiとは何者<span class="q">？</span> <span class="who-title-sub">どんな手札（キャリア）で戦うクリエイター<span class="q">？</span></span></h2>
         <p class="who-sub">カード歴25年。メーカー生産管理、中国との貿易実務、AdobeでのグローバルWeb推進、Hackathon Asia部門の審査通過、Webディレクター。異色の経歴から引いた多彩な手札で、企画から実装・運営まで一気通貫で切り拓きます。</p>
       </div>
       <div class="who-rows">
