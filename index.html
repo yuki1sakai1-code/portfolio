@@ -1906,6 +1906,30 @@
       gap: 14px;
     }
 
+    .who-hobby {
+      position: relative;
+      z-index: 1;
+      max-width: var(--maxw);
+      margin: 26px auto 0;
+      padding: 0 24px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .who-hobby a {
+      color: var(--accent-text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .who-hobby a:hover,
+    .who-hobby a:focus-visible {
+      text-decoration-thickness: 2px;
+    }
+
     .who-row {
       overflow: hidden;
       padding: 8px 0;
@@ -2627,6 +2651,7 @@
           </div>
         </div>
       </div>
+      <p class="who-hobby">I like card games enough to build them for fun. <a href="https://card-game-simulator.pages.dev/game/" target="_blank" rel="noopener">Play Dragon and Wizards →</a></p>
     </section>
 
     <!-- ABOUT -->
