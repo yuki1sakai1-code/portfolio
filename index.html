@@ -295,6 +295,68 @@
       transform: scale(1.05);
     }
 
+    /* ---------- language switch ---------- */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .04em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .lang-switch a,
+    .lang-switch span {
+      padding: 8px 12px;
+      text-decoration: none;
+    }
+
+    .lang-switch a {
+      color: var(--ink-soft);
+      transition: color .2s ease, background .2s ease;
+    }
+
+    .lang-switch a:hover,
+    .lang-switch a:focus-visible {
+      color: var(--accent-text);
+      background: var(--paper-dim);
+    }
+
+    .lang-switch [aria-current="true"] {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    @media (max-width:520px) {
+      .nav-right {
+        gap: 8px;
+      }
+
+      .nav-right .nav-cta {
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+
+      .lang-switch {
+        font-size: 11px;
+      }
+
+      .lang-switch a,
+      .lang-switch span {
+        padding: 7px 9px;
+      }
+    }
+
     .nav-toggle {
       display: none;
       flex-direction: column;
@@ -1721,6 +1783,182 @@
       text-align: right;
     }
 
+    .connect-lead {
+      margin-top: 0;
+    }
+
+    .connect-row .lang-name {
+      white-space: normal;
+    }
+
+    .connect-row .lang-level {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .connect-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .connect-row .lang-level {
+        text-align: left;
+      }
+    }
+
+    /* ---------- who (marquee) ---------- */
+    .who {
+      background: linear-gradient(135deg, #fff 0%, var(--paper-dim) 60%, rgba(255, 0, 0, 0.05) 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      padding: 56px 0 60px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .who-head {
+      max-width: var(--maxw);
+      margin: 0 auto 32px;
+      padding: 0 24px;
+    }
+
+    .who-kicker {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      color: var(--accent-text);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .who-title {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(28px, 4.6vw, 52px);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .who-title .q {
+      color: var(--accent);
+    }
+
+    .who-sub {
+      margin: 14px 0 0;
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 40em;
+    }
+
+    .who-rows {
+      display: grid;
+      gap: 14px;
+    }
+
+    .who-row {
+      overflow: hidden;
+      padding: 8px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+
+    .who-track {
+      display: flex;
+      width: max-content;
+      animation: who-scroll 48s linear infinite;
+    }
+
+    .who-row.rev .who-track {
+      animation-direction: reverse;
+      animation-duration: 56s;
+    }
+
+    .who-row:hover .who-track,
+    .who-row:focus-within .who-track {
+      animation-play-state: paused;
+    }
+
+    .who-set {
+      display: flex;
+      gap: 14px;
+      padding-right: 14px;
+    }
+
+    .who-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px 12px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 2px 0 var(--line-strong), 0 8px 18px -10px rgba(20, 23, 28, 0.25);
+      white-space: nowrap;
+    }
+
+    .who-chip-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #fff;
+      background: var(--accent-text);
+      padding: 4px 9px;
+      border-radius: 3px;
+    }
+
+    .who-chip-text {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .who-chip-text small {
+      font-weight: 500;
+      font-size: 0.82em;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    @keyframes who-scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .who {
+        padding: 44px 0 48px;
+      }
+
+      .who-chip-text {
+        font-size: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .who-track {
+        animation: none !important;
+        width: auto;
+        flex-wrap: wrap;
+      }
+
+      .who-set[aria-hidden="true"] {
+        display: none;
+      }
+
+      .who-set {
+        flex-wrap: wrap;
+        padding: 0 24px;
+      }
+    }
+
     /* ---------- work ---------- */
     .work-carousel-wrap {
       position: relative;
@@ -2214,6 +2452,9 @@
       }
     }
   </style>
+  <link rel="alternate" hreflang="en" href="https://yuki1sakai1-code.github.io/portfolio/">
+  <link rel="alternate" hreflang="ja" href="https://yuki1sakai1-code.github.io/portfolio/index-ja.html">
+  <link rel="alternate" hreflang="x-default" href="https://yuki1sakai1-code.github.io/portfolio/">
 </head>
 
 <body>
@@ -2228,11 +2469,14 @@
         <a href="#work">Work</a>
         <a href="#skill">Skill</a>
       </nav>
-      <a href="#contact" class="nav-cta">Get in touch</a>
+      <div class="nav-right">
+        <a href="#contact" class="nav-cta">Get in touch</a>
+        <div class="lang-switch" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="index-ja.html" lang="ja" hreflang="ja" aria-label="日本語で見る">日本語</a></div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"
         aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
+      </div>
     </div>
     <nav class="mobile-menu" id="mobileMenu">
       <a href="#about">About</a>
@@ -2276,6 +2520,29 @@
           <div class="meta-item">
             <div class="meta-label">Remote</div>
             <div class="meta-value">Open to overseas remote</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO -->
+    <section class="who" aria-labelledby="who-title">
+      <div class="who-head">
+        <span class="who-kicker">// WHO IS THIS PERSON</span>
+        <h2 class="who-title" id="who-title">Who is Yuki Sakai<span class="q">?</span></h2>
+        <p class="who-sub">25 years of card games. Global tech. Overseas procurement. A career that looks scattered is, in fact, the raw material for making card games.</p>
+      </div>
+      <div class="who-rows">
+        <div class="who-row">
+          <div class="who-track">
+            <div class="who-set"><div class="who-chip"><span class="who-chip-tag">PLAYER</span><span class="who-chip-text">25 years of card games<small>about 70% of my life</small></span></div><div class="who-chip"><span class="who-chip-tag">DEVELOPER</span><span class="who-chip-text">Designing cards and rules for my own TCG, Force of the Horse</span></div><div class="who-chip"><span class="who-chip-tag">ANALYST</span><span class="who-chip-text">Reading probability through statistics</span></div><div class="who-chip"><span class="who-chip-tag">INSIDER</span><span class="who-chip-text">2.5 years at Adobe, a global tech company</span></div></div>
+            <div class="who-set" aria-hidden="true"><div class="who-chip"><span class="who-chip-tag">PLAYER</span><span class="who-chip-text">25 years of card games<small>about 70% of my life</small></span></div><div class="who-chip"><span class="who-chip-tag">DEVELOPER</span><span class="who-chip-text">Designing cards and rules for my own TCG, Force of the Horse</span></div><div class="who-chip"><span class="who-chip-tag">ANALYST</span><span class="who-chip-text">Reading probability through statistics</span></div><div class="who-chip"><span class="who-chip-tag">INSIDER</span><span class="who-chip-text">2.5 years at Adobe, a global tech company</span></div></div>
+          </div>
+        </div>
+        <div class="who-row rev">
+          <div class="who-track">
+            <div class="who-set"><div class="who-chip"><span class="who-chip-tag">GLOBAL</span><span class="who-chip-text">Procurement &amp; trade with partners in China and the U.S.<small>4.5 yrs</small></span></div><div class="who-chip"><span class="who-chip-tag">BUILDER</span><span class="who-chip-text">Built a browser demo anyone can try before buying</span></div><div class="who-chip"><span class="who-chip-tag">HACKER</span><span class="who-chip-text">Adobe Hackathon 2025 — passed Asia regional judging</span></div><div class="who-chip"><span class="who-chip-tag">LINGUIST</span><span class="who-chip-text">English (TOEIC 825) · Chinese (HSK Level 4)</span></div></div>
+            <div class="who-set" aria-hidden="true"><div class="who-chip"><span class="who-chip-tag">GLOBAL</span><span class="who-chip-text">Procurement &amp; trade with partners in China and the U.S.<small>4.5 yrs</small></span></div><div class="who-chip"><span class="who-chip-tag">BUILDER</span><span class="who-chip-text">Built a browser demo anyone can try before buying</span></div><div class="who-chip"><span class="who-chip-tag">HACKER</span><span class="who-chip-text">Adobe Hackathon 2025 — passed Asia regional judging</span></div><div class="who-chip"><span class="who-chip-tag">LINGUIST</span><span class="who-chip-text">English (TOEIC 825) · Chinese (HSK Level 4)</span></div></div>
           </div>
         </div>
       </div>
@@ -2358,6 +2625,33 @@
               can try the rules before buying:
               <a href="https://force-of-the-horse.com/simulator/" target="_blank" rel="noopener">play it here</a>.
             </p>
+
+            <span class="about-block-label" style="margin-top:24px;">Everything connects</span>
+            <p class="connect-lead">
+              What looks like a scattered career all points at card games.
+            </p>
+            <div class="lang-list">
+              <div class="lang-row connect-row">
+                <span class="lang-name">Production management</span>
+                <span class="lang-level">Managing card quality and production process</span>
+              </div>
+              <div class="lang-row connect-row">
+                <span class="lang-name">Overseas purchasing &amp; trade</span>
+                <span class="lang-level">Card manufacturing and international expansion</span>
+              </div>
+              <div class="lang-row connect-row">
+                <span class="lang-name">Web implementation</span>
+                <span class="lang-level">Official sites, trial play tools, and other digital initiatives</span>
+              </div>
+              <div class="lang-row connect-row">
+                <span class="lang-name">Hackathons &amp; ideathons</span>
+                <span class="lang-level">Turning new ideas into something playable, fast</span>
+              </div>
+              <div class="lang-row connect-row">
+                <span class="lang-name"><a href="https://force-of-the-horse.com/" target="_blank" rel="noopener">Force of the Horse</a></span>
+                <span class="lang-level">Card effect design, new rules, and tutorial development</span>
+              </div>
+            </div>
 
             <span class="about-block-label" style="margin-top:24px;">Languages</span>
             <div class="lang-list">
