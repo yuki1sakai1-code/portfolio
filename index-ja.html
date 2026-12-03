@@ -1928,14 +1928,21 @@
       align-items: center;
       background: #1F5FD6;
       color: #fff;
+      flex-shrink: 0;
       font-weight: 700;
-      font-size: 0.95em;
+      font-size: 0.85em;
       text-decoration: none;
-      padding: 10px 20px;
+      padding: 8px 18px;
       border-radius: 999px;
       white-space: nowrap;
       box-shadow: 0 6px 16px -8px rgba(31, 95, 214, 0.5);
       transition: transform .25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow .25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @media (min-width: 720px) {
+      .who-hobby {
+        flex-wrap: nowrap;
+      }
     }
 
     .who-hobby a:hover,
